@@ -64,10 +64,10 @@
                 }
             },
             "solar_power_in": {
-                "name": "Potência de entrada DC"
+                "name": "Potência de entrada DC Solar"
             },
             "dc_power_out": {
-                "name": "Potência de saída DC"
+                "name": "Potência de saída DC 12V"
             },
             "usb_c1_power": {
                 "name": "Potência USB-C1",
@@ -76,8 +76,8 @@
                         "name": "Estado da porta",
                         "state": {
                             "unidentified": "Não identificado",
-                            "not_connected": "Sem ligação",
-                            "output": "Saída ligada",
+                            "not_connected": "Desligada",
+                            "output": "Ligada",
                             "input": "Entrada"
                         }
                     }
@@ -90,8 +90,8 @@
                         "name": "Estado da porta",
                         "state": {
                             "unidentified": "Não identificado",
-                            "not_connected": "Sem ligação",
-                            "output": "Saída ligada",
+                            "not_connected": "Desligada",
+                            "output": "Ligada",
                             "input": "Entrada"
                         }
                     }
@@ -104,8 +104,8 @@
                         "name": "Estado da porta",
                         "state": {
                             "unidentified": "Não identificado",
-                            "not_connected": "Sem ligação",
-                            "output": "Saída ligada",
+                            "not_connected": "Desligada",
+                            "output": "Ligada",
                             "input": "Entrada"
                         }
                     }
@@ -118,8 +118,8 @@
                         "name": "Estado da porta",
                         "state": {
                             "unidentified": "Não identificado",
-                            "not_connected": "Sem ligação",
-                            "output": "Saída ligada",
+                            "not_connected": "Desligada",
+                            "output": "Ligada",
                             "input": "Entrada"
                         }
                     }
@@ -129,17 +129,17 @@
                 "name": "Estado da saída AC",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
             "dc_output": {
-                "name": "Estado da saída DC",
+                "name": "Estado da saída DC 12V",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
@@ -147,8 +147,8 @@
                 "name": "Estado USB-C1",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
@@ -156,8 +156,8 @@
                 "name": "Estado USB-C2",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
@@ -165,8 +165,8 @@
                 "name": "Estado USB-C3",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
@@ -174,8 +174,8 @@
                 "name": "Estado USB-A1",
                 "state": {
                     "unidentified": "Não identificado",
-                    "not_connected": "Sem ligação",
-                    "output": "Saída ligada",
+                    "not_connected": "Desligada",
+                    "output": "Ligada",
                     "input": "Entrada"
                 }
             },
