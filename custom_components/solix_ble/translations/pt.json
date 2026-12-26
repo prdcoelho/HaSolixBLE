@@ -1,0 +1,295 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo já está configurado",
+            "not_implemented": "Esta integração só pode ser configurada através da deteção por Bluetooth. Não foram encontrados dispositivos."
+        },
+        "error": {
+            "cannot_connect": "Falha na ligação",
+            "cannot_negotiate": "Falha ao negociar a encriptação. O dispositivo está demasiado longe?",
+            "no_scanners": "Não há nenhum recetor Bluetooth disponível para procurar o dispositivo.",
+            "not_found": "O dispositivo não foi encontrado.",
+            "unknown": "Erro inesperado"
+        },
+        "step": {
+            "confirm": {
+                "description": "Selecione o modelo correto para {name} ({mac}). Certifique-se de que a luz de ligação está a piscar!"
+            },
+            "user": {
+                "data": {
+                    "mac": "Selecionar"
+                },
+                "data_description": {
+                    "mac": "Selecione o dispositivo SolixBLE que pretende configurar"
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "temperature": {
+                "name": "Temperatura"
+            },
+            "battery_percentage": {
+                "name": "Estado de carga",
+                "state_attributes": {
+                    "state_of_health": {
+                        "name": "Saúde %"
+                    },
+                    "serialnumber": {
+                        "name": "Número de série"
+                    }
+                }
+            },
+            "battery_health": {
+                "name": "Saúde da bateria"
+            },
+            "power_out": {
+                "name": "Potência total de saída"
+            },
+            "ac_power_in": {
+                "name": "Potência de entrada AC",
+                "state_attributes": {
+                    "ac_input_plug_status": {
+                        "name": "Estado da ficha AC"
+                    }
+                }
+            },
+            "ac_power_out": {
+                "name": "Potência de saída AC",
+                "state_attributes": {
+                    "ac_frequency": {
+                        "name": "Frequência AC"
+                    }
+                }
+            },
+            "solar_power_in": {
+                "name": "Potência de entrada DC"
+            },
+            "dc_power_out": {
+                "name": "Potência de saída DC"
+            },
+            "usb_c1_power": {
+                "name": "Potência USB-C1",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Estado da porta",
+                        "state": {
+                            "unidentified": "Não identificado",
+                            "not_connected": "Sem ligação",
+                            "output": "Saída ligada",
+                            "input": "Entrada"
+                        }
+                    }
+                }
+            },
+            "usb_c2_power": {
+                "name": "Potência USB-C2",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Estado da porta",
+                        "state": {
+                            "unidentified": "Não identificado",
+                            "not_connected": "Sem ligação",
+                            "output": "Saída ligada",
+                            "input": "Entrada"
+                        }
+                    }
+                }
+            },
+            "usb_c3_power": {
+                "name": "Potência USB-C3",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Estado da porta",
+                        "state": {
+                            "unidentified": "Não identificado",
+                            "not_connected": "Sem ligação",
+                            "output": "Saída ligada",
+                            "input": "Entrada"
+                        }
+                    }
+                }
+            },
+            "usb_a1_power": {
+                "name": "Potência USB-A1",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Estado da porta",
+                        "state": {
+                            "unidentified": "Não identificado",
+                            "not_connected": "Sem ligação",
+                            "output": "Saída ligada",
+                            "input": "Entrada"
+                        }
+                    }
+                }
+            },
+            "ac_output": {
+                "name": "Estado da saída AC",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "dc_output": {
+                "name": "Estado da saída DC",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "usb_port_c1": {
+                "name": "Estado USB-C1",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "usb_port_c2": {
+                "name": "Estado USB-C2",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "usb_port_c3": {
+                "name": "Estado USB-C3",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "usb_port_a1": {
+                "name": "Estado USB-A1",
+                "state": {
+                    "unidentified": "Não identificado",
+                    "not_connected": "Sem ligação",
+                    "output": "Saída ligada",
+                    "input": "Entrada"
+                }
+            },
+            "serial_number": {
+                "name": "Número de série"
+            },
+            "remaining_time": {
+                "name": "Tempo restante"
+            },
+            "main_battery_soc": {
+                "name": "SoC da bateria principal"
+            },
+            "battery_capacity": {
+                "name": "Capacidade da bateria"
+            },
+            "battery_energy": {
+                "name": "Energia da bateria"
+            },
+            "firmware_version": {
+                "name": "Firmware"
+            },
+            "last_update": {
+                "name": "Última atualização"
+            }
+        },
+        "binary_sensor": {
+            "ac_input_plug": {
+                "name": "Ficha AC ligada"
+            },
+            "ble_communication": {
+                "name": "Comunicação BLE",
+                "state_attributes": {
+                    "bt_mac": {
+                        "name": "MAC Bluetooth"
+                    },
+                    "wireless_type": {
+                        "name": "Tipo de ligação sem fios"
+                    },
+                    "rssi": {
+                        "name": "RSSI"
+                    }
+                }
+            }
+        },
+        "switch": {
+            "ac_output": {
+                "name": "Saída AC"
+            },
+            "dc_output": {
+                "name": "Saída DC"
+            },
+            "display": {
+                "name": "Ecrã"
+            },
+            "fast_charge": {
+                "name": "Carregamento rápido"
+            },
+            "port_memory": {
+                "name": "Memória das portas"
+            }
+        },
+        "select": {
+            "ac_input_limit": {
+                "name": "Limite de entrada AC"
+            },
+            "ac_output_mode": {
+                "name": "Modo da saída AC",
+                "state": {
+                    "normal": "Normal",
+                    "smart": "Inteligente"
+                }
+            },
+            "dc_12v_output_mode": {
+                "name": "Modo da saída DC 12 V",
+                "state": {
+                    "normal": "Normal",
+                    "smart": "Inteligente"
+                }
+            },
+            "device_timeout": {
+                "name": "Desativação automática do dispositivo"
+            },
+            "display_mode": {
+                "name": "Brilho do ecrã",
+                "state": {
+                    "low": "Baixo",
+                    "medium": "Médio",
+                    "high": "Alto"
+                }
+            },
+            "display_timeout": {
+                "name": "Tempo limite do ecrã"
+            },
+            "soc_max": {
+                "name": "SoC máximo"
+            },
+            "soc_min": {
+                "name": "SoC mínimo"
+            },
+            "temperature_unit": {
+                "name": "Unidade de temperatura",
+                "state": {
+                    "celsius": "Celsius",
+                    "fahrenheit": "Fahrenheit"
+                }
+            }
+        },
+        "number": {
+            "ac_output_timeout": {
+                "name": "Temporizador da saída AC"
+            },
+            "dc_output_timeout": {
+                "name": "Temporizador da saída DC"
+            }
+        }
+    }
+}

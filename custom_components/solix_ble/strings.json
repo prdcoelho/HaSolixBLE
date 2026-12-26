@@ -1,30 +1,297 @@
 {
     "config": {
-      "step": {
-        "confirm": {
-          "description": "Select the correct model for {name} ({mac}). Make sure the connection light is blinking!"
+        "step": {
+            "confirm": {
+                "description": "Select the correct model for {name} ({mac}). Make sure the connection light is blinking!"
+            },
+            "user": {
+                "data": {
+                    "mac": "Select"
+                },
+                "data_description": {
+                    "mac": "Select the SolixBLE device you want to set up"
+                },
+                "description": "[%key:component::bluetooth::config::step::user::description%]"
+            }
         },
-        "user": {
-          "data": {
-            "mac": "Select"
-          },
-          "data_description": {
-            "mac": "Select the SolixBLE device you want to set up"
-          },
-          "description": "[%key:component::bluetooth::config::step::user::description%]"
+        "error": {
+            "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+            "cannot_negotiate": "Failed to negotiate encryption, is the device too far?.",
+            "no_scanners": "No Bluetooth scanners are available to search for the device.",
+            "not_found": "The device was not found.",
+            "unknown": "[%key:common::config_flow::error::unknown%]"
+        },
+        "abort": {
+            "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+            "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]",
+            "not_implemented": "This integration can only be setup via Bluetooth discovery. No devices have been found."
         }
-      },
-      "error": {
-        "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
-        "cannot_negotiate": "Failed to negotiate encryption, is the device too far?.",
-        "no_scanners": "No Bluetooth scanners are available to search for the device.",
-        "not_found": "The device was not found.",
-        "unknown": "[%key:common::config_flow::error::unknown%]"
-      },
-      "abort": {
-        "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
-        "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]",
-        "not_implemented": "This integration can only be setup via Bluetooth discovery. No devices have been found."
-      }
+    },
+    "entity": {
+        "sensor": {
+            "temperature": {
+                "name": "Temperature"
+            },
+            "battery_percentage": {
+                "name": "State of charge",
+                "state_attributes": {
+                    "state_of_health": {
+                        "name": "Health %"
+                    },
+                    "serialnumber": {
+                        "name": "Serial number"
+                    }
+                }
+            },
+            "battery_health": {
+                "name": "Battery health"
+            },
+            "power_out": {
+                "name": "Output power total"
+            },
+            "ac_power_in": {
+                "name": "AC input power",
+                "state_attributes": {
+                    "ac_input_plug_status": {
+                        "name": "AC plug status"
+                    }
+                }
+            },
+            "ac_power_out": {
+                "name": "AC output power",
+                "state_attributes": {
+                    "ac_frequency": {
+                        "name": "AC frequency"
+                    }
+                }
+            },
+            "solar_power_in": {
+                "name": "DC input power"
+            },
+            "dc_power_out": {
+                "name": "DC output power total"
+            },
+            "usb_c1_power": {
+                "name": "USB-C1 power",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Port status",
+                        "state": {
+                            "unidentified": "Unknown",
+                            "not_connected": "Not connected",
+                            "output": "Output",
+                            "input": "Input"
+                        }
+                    }
+                }
+            },
+            "usb_c2_power": {
+                "name": "USB-C2 power",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Port status",
+                        "state": {
+                            "unidentified": "Unknown",
+                            "not_connected": "Not connected",
+                            "output": "Output",
+                            "input": "Input"
+                        }
+                    }
+                }
+            },
+            "usb_c3_power": {
+                "name": "USB-C3 power",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Port status",
+                        "state": {
+                            "unidentified": "Unknown",
+                            "not_connected": "Not connected",
+                            "output": "Output",
+                            "input": "Input"
+                        }
+                    }
+                }
+            },
+            "usb_a1_power": {
+                "name": "USB-A1 power",
+                "state_attributes": {
+                    "port_status": {
+                        "name": "Port status",
+                        "state": {
+                            "unidentified": "Unknown",
+                            "not_connected": "Not connected",
+                            "output": "Output",
+                            "input": "Input"
+                        }
+                    }
+                }
+            },
+            "ac_output": {
+                "name": "AC output status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "dc_output": {
+                "name": "DC output status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "usb_port_c1": {
+                "name": "USB-C1 status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "usb_port_c2": {
+                "name": "USB-C2 status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "usb_port_c3": {
+                "name": "USB-C3 status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "usb_port_a1": {
+                "name": "USB-A1 status",
+                "state": {
+                    "unidentified": "Unknown",
+                    "not_connected": "Not connected",
+                    "output": "Output",
+                    "input": "Input"
+                }
+            },
+            "serial_number": {
+                "name": "Serial number"
+            },
+            "remaining_time": {
+                "name": "Remaining time"
+            },
+            "main_battery_soc": {
+                "name": "Main battery SoC"
+            },
+            "battery_capacity": {
+                "name": "Battery capacity"
+            },
+            "battery_energy": {
+                "name": "Battery energy"
+            },
+            "firmware_version": {
+                "name": "Firmware"
+            },
+            "last_update": {
+                "name": "Last update"
+            }
+        },
+        "binary_sensor": {
+            "ac_input_plug": {
+                "name": "AC plug status"
+            },
+            "ble_communication": {
+                "name": "BLE communication",
+                "state_attributes": {
+                    "bt_mac": {
+                        "name": "Bluetooth MAC"
+                    },
+                    "wireless_type": {
+                        "name": "Wireless type"
+                    },
+                    "rssi": {
+                        "name": "RSSI"
+                    }
+                }
+            }
+        },
+        "switch": {
+            "ac_output": {
+                "name": "AC output"
+            },
+            "dc_output": {
+                "name": "DC output"
+            },
+            "display": {
+                "name": "Display"
+            },
+            "fast_charge": {
+                "name": "Fast charge"
+            },
+            "port_memory": {
+                "name": "Port memory"
+            }
+        },
+        "select": {
+            "ac_input_limit": {
+                "name": "AC input limit"
+            },
+            "ac_output_mode": {
+                "name": "AC output mode",
+                "state": {
+                    "normal": "Normal",
+                    "smart": "Smart"
+                }
+            },
+            "dc_12v_output_mode": {
+                "name": "DC 12V output mode",
+                "state": {
+                    "normal": "Normal",
+                    "smart": "Smart"
+                }
+            },
+            "device_timeout": {
+                "name": "Device timeout"
+            },
+            "display_mode": {
+                "name": "Display mode",
+                "state": {
+                    "low": "Low",
+                    "medium": "Medium",
+                    "high": "Bright"
+                }
+            },
+            "display_timeout": {
+                "name": "Display timeout"
+            },
+            "soc_max": {
+                "name": "SoC max"
+            },
+            "soc_min": {
+                "name": "SoC min"
+            },
+            "temperature_unit": {
+                "name": "Temperature unit",
+                "state": {
+                    "celsius": "Celsius",
+                    "fahrenheit": "Fahrenheit"
+                }
+            }
+        },
+        "number": {
+            "ac_output_timeout": {
+                "name": "AC output timeout"
+            },
+            "dc_output_timeout": {
+                "name": "DC output timeout"
+            }
+        }
     }
 }

@@ -23,6 +23,8 @@ from SolixBLE import (
     PrimeCharger250w,
     SolixBLEDevice,
 )
+from .c1000g2_control import GETTERS
+from .entity import C1000G2Control
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -171,6 +173,17 @@ async def async_setup_entry(
             ),
         )
 
+    # Extra settings switches for the C1000 Gen 2
+    if type(device) is C1000G2:
+        switches.extend(
+            C1000G2Switch(device, key, name)
+            for key, name in (
+                ("display", "Display"),
+                ("fast_charge", "Fast Charge"),
+                ("port_memory", "Port Memory"),
+            )
+        )
+
     async_add_entities(switches)
 
 
@@ -178,7 +191,6 @@ class SolixSwitchEntity(SwitchEntity):
     """Representation of a device."""
 
     _attr_has_entity_name = True
-    _attr_name = None
 
     def __init__(
         self,
@@ -204,7 +216,10 @@ class SolixSwitchEntity(SwitchEntity):
         self._on_function = getattr(device, on_function_attribute)
         self._off_function = getattr(device, off_function_attribute)
 
-        self._attr_name = name
+        if type(device) is C1000G2:
+            self._attr_translation_key = attribute
+        else:
+            self._attr_name = name
         self._attr_unique_id = f"{device.address}_{attribute}"
         self._attr_device_info = DeviceInfo(
             name=device.name,
@@ -254,3 +269,18 @@ class SolixSwitchEntity(SwitchEntity):
     async def async_turn_off(self, **kwargs):
         """Turn the entity on."""
         await self._off_function()
+
+
+class C1000G2Switch(C1000G2Control, SwitchEntity):
+    """Settings switch, state taken from telemetry."""
+
+    @property
+    def is_on(self) -> bool | None:
+        value = GETTERS[self._key](self._device)
+        return None if value is None else bool(value)
+
+    async def async_turn_on(self, **kwargs) -> None:
+        await self._write(1)
+
+    async def async_turn_off(self, **kwargs) -> None:
+        await self._write(0)

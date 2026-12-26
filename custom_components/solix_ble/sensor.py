@@ -7,10 +7,11 @@ from typing import TYPE_CHECKING
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
 from homeassistant.components.sensor.const import SensorDeviceClass
-from homeassistant.const import UnitOfTemperature
-from homeassistant.core import HomeAssistant
+from homeassistant.const import EntityCategory, UnitOfTemperature
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import CONNECTION_BLUETOOTH, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util.dt import as_local
 from SolixBLE import (
     C300,
@@ -30,6 +31,9 @@ from SolixBLE import (
     SolixBLEDevice,
 )
 
+from .c1000g2_data import SENSORS as C1000G2_SENSORS
+from .c1000g2_data import attributes as c1000g2_attributes
+from .c1000g2_control import COMMANDS
 from .const import (
     CHARGING_STATUS_C300_STRINGS,
     CHARGING_STATUS_F3800_STRINGS,
@@ -42,6 +46,7 @@ from .const import (
     PORT_STATUS_STRINGS,
     USAGE_MODE_SB2_STRINGS,
 )
+from .link import CHECK_EVERY, last_update
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -1288,6 +1293,15 @@ async def async_setup_entry(
             ),
         )
 
+    # Extra read-only sensors for the C1000 Gen 2
+    if type(device) is C1000G2:
+        sensors.extend(
+            C1000G2Sensor(device, *item)
+            for item in C1000G2_SENSORS
+            if item[0] not in COMMANDS  # settings are shown by their controls
+        )
+        sensors.append(LastUpdateSensor(device))
+
     async_add_entities(sensors)
 
 
@@ -1295,7 +1309,6 @@ class SolixSensorEntity(SensorEntity):
     """Representation of a device."""
 
     _attr_has_entity_name = True
-    _attr_name = None
 
     def __init__(
         self,
@@ -1313,7 +1326,12 @@ class SolixSensorEntity(SensorEntity):
 
         self._device = device
         self._address = device.address
-        self._attr_name = name
+        if type(device) is C1000G2:
+            self._attr_translation_key = attribute
+            if enum_options == PORT_STATUS_STRINGS:
+                enum_options = ["unidentified", "not_connected", "output", "input"]
+        else:
+            self._attr_name = name
         self._attr_unique_id = f"{device.address}_{attribute}"
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = device_class
@@ -1324,6 +1342,13 @@ class SolixSensorEntity(SensorEntity):
             connections={(CONNECTION_BLUETOOTH, device.address)},
         )
         self._update_updatable_attributes()
+
+    @property
+    def extra_state_attributes(self) -> dict | None:
+        """Extra attributes, only for the C1000 Gen 2."""
+        if type(self._device) is C1000G2:
+            return c1000g2_attributes(self._device, self._attribute_name)
+        return None
 
     async def async_added_to_hass(self) -> None:
         """Run when this Entity has been added to HA."""
@@ -1362,3 +1387,51 @@ class SolixSensorEntity(SensorEntity):
         _LOGGER.debug("Received state notification from device %s", self.name)
         self._update_updatable_attributes()
         self.async_write_ha_state()
+
+
+class C1000G2Sensor(SolixSensorEntity):
+    """Sensor whose value is decoded in c1000g2_data."""
+
+    def __init__(
+        self, device, key, name, getter, unit, device_class, state_class, options
+    ) -> None:
+        self._getter = getter  # needed by the base __init__
+        if key == "battery_capacity":  # sensors cannot be CONFIG
+            self._attr_entity_category = EntityCategory.DIAGNOSTIC
+        super().__init__(
+            device, name, unit, key, device_class, options, state_class
+        )
+
+    def _update_updatable_attributes(self) -> None:
+        self._attr_available = self._device.available
+        self._attr_native_value = self._getter(self._device)
+
+
+class LastUpdateSensor(SensorEntity):
+    """Time of the last telemetry frame, kept after the link drops."""
+
+    _attr_has_entity_name = True
+    _attr_should_poll = False
+    _attr_translation_key = "last_update"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    def __init__(self, device) -> None:
+        self._device = device
+        self._attr_unique_id = f"{device.address}_last_update"
+        self._attr_device_info = DeviceInfo(
+            name=device.name,
+            connections={(CONNECTION_BLUETOOTH, device.address)},
+        )
+        self._attr_native_value = last_update(device)
+
+    async def async_added_to_hass(self) -> None:
+        self.async_on_remove(
+            async_track_time_interval(self.hass, self._refresh, CHECK_EVERY)
+        )
+
+    @callback
+    def _refresh(self, now=None) -> None:
+        value = last_update(self._device)
+        if value is not None and value != self._attr_native_value:
+            self._attr_native_value = value
+            self.async_write_ha_state()

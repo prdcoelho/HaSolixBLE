@@ -1,0 +1,117 @@
+{
+    "entity": {
+        "sensor": {
+            "power_out": {
+                "default": "mdi:home-battery-outline"
+            },
+            "ac_power_in": {
+                "default": "mdi:power-plug-battery-outline"
+            },
+            "ac_power_out": {
+                "default": "mdi:home-battery-outline"
+            },
+            "solar_power_in": {
+                "default": "mdi:lightning-bolt-circle"
+            },
+            "dc_power_out": {
+                "default": "mdi:home-battery-outline"
+            },
+            "remaining_time": {
+                "default": "mdi:timelapse"
+            },
+            "firmware_version": {
+                "default": "mdi:cog"
+            },
+            "ac_output": {
+                "default": "mdi:power-socket-eu"
+            },
+            "dc_output": {
+                "default": "mdi:record-circle"
+            },
+            "serial_number": {
+                "default": "mdi:barcode"
+            }
+        },
+        "select": {
+            "ac_input_limit": {
+                "default": "mdi:speedometer"
+            },
+            "device_timeout": {
+                "default": "mdi:clock-end"
+            },
+            "display_timeout": {
+                "default": "mdi:clock-end"
+            },
+            "ac_output_mode": {
+                "default": "mdi:flash-outline",
+                "state": {
+                    "normal": "mdi:flash-outline",
+                    "smart": "mdi:flash-auto"
+                }
+            },
+            "dc_12v_output_mode": {
+                "default": "mdi:flash-outline",
+                "state": {
+                    "normal": "mdi:flash-outline",
+                    "smart": "mdi:flash-auto"
+                }
+            },
+            "display_mode": {
+                "default": "mdi:card-bulleted-settings-outline",
+                "state": {
+                    "off": "mdi:brightness-7",
+                    "low": "mdi:brightness-4",
+                    "medium": "mdi:brightness-6",
+                    "high": "mdi:brightness-5"
+                }
+            },
+            "temperature_unit": {
+                "default": "mdi:temperature-celsius",
+                "state": {
+                    "celsius": "mdi:temperature-celsius",
+                    "fahrenheit": "mdi:temperature-fahrenheit"
+                }
+            },
+            "soc_max": {
+                "default": "mdi:battery-heart"
+            },
+            "soc_min": {
+                "default": "mdi:battery-heart-outline"
+            }
+        },
+        "number": {
+            "ac_output_timeout": {
+                "default": "mdi:clock-end"
+            },
+            "dc_output_timeout": {
+                "default": "mdi:clock-end"
+            }
+        },
+        "switch": {
+            "display": {
+                "default": "mdi:card-bulleted-outline"
+            },
+            "fast_charge": {
+                "default": "mdi:power-plug-battery"
+            },
+            "port_memory": {
+                "default": "mdi:memory"
+            },
+            "ac_output": {
+                "default": "mdi:power-socket-eu"
+            },
+            "dc_output": {
+                "default": "mdi:record-circle"
+            }
+        },
+        "binary_sensor": {
+            "ble_communication": {
+                "default": "mdi:bluetooth-off",
+                "state": {
+                    "on": "mdi:bluetooth-connect",
+                    "off": "mdi:bluetooth-off"
+                }
+            }
+        }
+    }
+}
